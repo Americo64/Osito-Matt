@@ -190,8 +190,8 @@
     .nav-tab-nino {
       min-width: 0;
       flex: 1 1 0;
-      min-height: 85px;
-      border-radius: 20px;
+      min-height: 70px;
+      border-radius: 18px;
       border: 2px solid transparent;
       background-color: var(--hueso);
       color: var(--carbon-suave);
@@ -202,16 +202,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 6px 6px;
+      gap: 3px;
+      padding: 6px 4px;
       cursor: pointer;
     }
 
     @media (min-width: 480px) {
       .nav-tab-nino {
         min-width: 85px;
+        min-height: 85px;
         flex: 0 1 132px;
         border-radius: 22px;
+        gap: 4px;
         padding: 8px 14px;
       }
     }
@@ -652,6 +654,24 @@
       text-align: center;
     }
 
+    /* Barra de navegación inferior fija en móvil para que Anterior/Siguiente nunca se oculten */
+    .abc-nav-inferior {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: linear-gradient(to top, var(--crema) 78%, rgba(250, 248, 245, 0));
+      padding-top: 8px;
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+    }
+
+    /* Botones compactos solo en pantallas móviles muy estrechas para evitar scroll */
+    @media (max-width: 639px) {
+      .btn-nino-movil-compacto {
+        min-height: 62px !important;
+        min-width: 62px !important;
+      }
+    }
+
     /* =====================================================================
        SECUENCIA PRIMERO -> DESPUÉS, SÍLABAS Y TIRA DE FRASES (2 PALABRAS)
        ===================================================================== */
@@ -659,30 +679,58 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 20px;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 18px;
       background-color: var(--hueso);
       border: 2px solid var(--borde);
       box-shadow: var(--sombra-suave);
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
+      flex-wrap: nowrap;
+    }
+    @media (min-width: 640px) {
+      .barra-primero-despues {
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 20px;
+        margin-bottom: 14px;
+      }
     }
     .pd-slot {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      flex: 1 1 0;
+      max-width: 190px;
       min-height: 48px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       border-radius: 14px;
       border: 2px solid var(--borde);
       background-color: var(--crema);
       color: var(--carbon);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       touch-action: manipulation;
       transition: all var(--transicion-calma);
+    }
+    .pd-slot-linea {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pd-slot-etiqueta {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.68;
+      line-height: 1;
     }
     .pd-slot.activo {
       border-color: var(--pizarra);
@@ -1054,8 +1102,8 @@
        ===================================================================== -->
   <div id="vista-nino" class="modo-nino-protegido min-h-[100dvh] flex flex-col safe-pad max-w-6xl mx-auto">
 
-    <!-- Cabecera mínima: 3 módulos grandes + candado discreto de 3 segundos -->
-    <header class="flex items-center justify-between gap-2 sm:gap-4 mb-4 sm:mb-6" role="banner">
+    <!-- Cabecera mínima: 4 módulos grandes + candado discreto de 3 segundos -->
+    <header class="flex items-center justify-between gap-2 sm:gap-4 mb-2.5 sm:mb-5" role="banner">
       <nav aria-label="Actividades" class="flex items-center gap-1.5 sm:gap-2.5 flex-1 min-w-0">
         <button type="button" class="nav-tab-nino" data-modulo="abecedario" aria-selected="true">
           <span class="icono-slot" data-icono="book-open" data-icon-size="24"></span>
@@ -1092,21 +1140,25 @@
       </button>
     </header>
 
-    <!-- Secuencia visual Primero -> Después (configurable en Modo Adulto para transiciones calmadas) -->
+    <!-- Secuencia visual Primero -> Después (en una sola fila compacta incluso en móvil) -->
     <div id="barra-primero-despues" class="hidden barra-primero-despues" aria-label="Secuencia visual Primero y Después">
-      <span class="text-xs font-extrabold text-carbon-suave uppercase tracking-wide px-1">Primero</span>
       <button id="pd-btn-primero" type="button" class="pd-slot activo">
-        <span id="pd-ico-primero" class="icono-slot" data-icono="book-open" data-icon-size="18"></span>
-        <span id="pd-txt-primero">Letras</span>
+        <span class="pd-slot-etiqueta">Primero</span>
+        <span class="pd-slot-linea">
+          <span id="pd-ico-primero" class="icono-slot" data-icono="book-open" data-icon-size="16"></span>
+          <span id="pd-txt-primero">Letras</span>
+        </span>
       </button>
-      <button id="pd-btn-check" type="button" class="pd-check" aria-pressed="false" aria-label="Marcar primero como listo" title="Marcar como listo">
-        <span class="icono-slot" data-icono="check" data-icon-size="20"></span>
+      <button id="pd-btn-check" type="button" class="pd-check flex-shrink-0" aria-pressed="false" aria-label="Marcar primero como listo" title="Marcar como listo">
+        <span class="icono-slot" data-icono="check" data-icon-size="18"></span>
       </button>
-      <span class="text-carbon-suave font-extrabold px-0.5" aria-hidden="true">→</span>
-      <span class="text-xs font-extrabold text-carbon-suave uppercase tracking-wide px-1">Después</span>
+      <span class="text-carbon-suave font-extrabold text-sm flex-shrink-0" aria-hidden="true">→</span>
       <button id="pd-btn-despues" type="button" class="pd-slot">
-        <span id="pd-ico-despues" class="icono-slot" data-icono="wind" data-icon-size="18"></span>
-        <span id="pd-txt-despues">Respirar</span>
+        <span class="pd-slot-etiqueta">Después</span>
+        <span class="pd-slot-linea">
+          <span id="pd-ico-despues" class="icono-slot" data-icono="wind" data-icon-size="16"></span>
+          <span id="pd-txt-despues">Respirar</span>
+        </span>
       </button>
     </div>
 
@@ -1122,63 +1174,63 @@
           <div id="abc-cuadricula" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5 my-auto py-1"></div>
         </div>
 
-        <!-- Vista ampliada y serena de una letra -->
-        <div id="abc-detalle-vista" class="hidden flex-1 flex flex-col justify-between gap-4 sm:gap-6 vista-panel">
+        <!-- Vista ampliada y serena de una letra (compacta en móvil para que todo quepa en pantalla) -->
+        <div id="abc-detalle-vista" class="hidden flex-1 flex flex-col justify-between gap-2.5 sm:gap-5 vista-panel">
           <div class="flex items-center justify-between gap-2 sm:gap-3">
-            <button id="abc-btn-volver" type="button" class="btn-nino tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-carbon font-bold text-lg hover:border-pizarra cursor-pointer">
-              <span class="icono-slot" data-icono="arrow-left" data-icon-size="28"></span>
+            <button id="abc-btn-volver" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-carbon font-bold text-base sm:text-lg hover:border-pizarra cursor-pointer">
+              <span class="icono-slot" data-icono="arrow-left" data-icon-size="26"></span>
               <span class="hidden sm:inline">Volver</span>
             </button>
             <div class="flex items-center gap-2 sm:gap-3">
-              <button id="abc-btn-ir-palabra" type="button" class="btn-nino tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-pizarra font-bold text-base sm:text-lg hover:border-pizarra cursor-pointer">
-                <span class="icono-slot" data-icono="blocks" data-icon-size="24"></span>
+              <button id="abc-btn-ir-palabra" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-pizarra font-bold text-base sm:text-lg hover:border-pizarra cursor-pointer">
+                <span class="icono-slot" data-icono="blocks" data-icon-size="22"></span>
                 <span class="hidden sm:inline">Armar</span>
               </button>
-              <button id="abc-btn-ir-trazo" type="button" class="btn-nino tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-salvia-oscuro font-bold text-base sm:text-lg hover:border-salvia cursor-pointer">
-                <span class="icono-slot" data-icono="pen-tool" data-icon-size="24"></span>
+              <button id="abc-btn-ir-trazo" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 flex items-center gap-2 text-salvia-oscuro font-bold text-base sm:text-lg hover:border-salvia cursor-pointer">
+                <span class="icono-slot" data-icono="pen-tool" data-icon-size="22"></span>
                 <span>Trazar</span>
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch flex-1">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-5 items-stretch flex-1">
             <!-- Tarjeta gigante de la Letra -->
             <button id="abc-detalle-letra-card" type="button"
-              class="btn-nino tarjeta-calma flex flex-col items-center justify-center p-6 sm:p-8 cursor-pointer hover:border-pizarra relative"
+              class="btn-nino tarjeta-calma flex flex-col items-center justify-center py-3 px-4 sm:p-8 cursor-pointer hover:border-pizarra relative"
               aria-label="Escuchar la letra">
-              <span id="abc-detalle-par-letra" class="hidden absolute top-4 right-5 text-2xl sm:text-3xl font-bold text-carbon-suave opacity-45 select-none" aria-hidden="true">m</span>
+              <span id="abc-detalle-par-letra" class="hidden absolute top-3 right-4 text-xl sm:text-3xl font-bold text-carbon-suave opacity-45 select-none" aria-hidden="true">m</span>
               <span id="abc-detalle-letra-texto" class="font-extrabold text-pizarra leading-none select-none"
-                style="font-size: clamp(6.2rem, 19vw, 13rem);">M</span>
-              <div class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pizarra-suave text-pizarra font-bold text-lg">
-                <span class="icono-slot" data-icono="volume-2" data-icon-size="24"></span>
+                style="font-size: clamp(4.2rem, 15vw, 13rem);">M</span>
+              <div class="mt-2 sm:mt-4 inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-pizarra-suave text-pizarra font-bold text-sm sm:text-lg">
+                <span class="icono-slot" data-icono="volume-2" data-icon-size="20"></span>
                 <span>Escuchar letra</span>
               </div>
             </button>
 
-            <!-- Tarjeta real asociada (Foto / Ilustración + Palabra) -->
+            <!-- Tarjeta real asociada (horizontal en móvil para evitar scroll; vertical en tablet/PC) -->
             <button id="abc-detalle-palabra-card" type="button"
-              class="btn-nino tarjeta-calma flex flex-col items-center justify-center p-5 sm:p-6 cursor-pointer hover:border-salvia relative"
+              class="btn-nino tarjeta-calma flex flex-row md:flex-col items-center justify-center gap-3.5 sm:gap-4 p-3 sm:p-6 cursor-pointer hover:border-salvia relative"
               aria-label="Escuchar la palabra">
-              <div id="abc-detalle-media" class="media-marco w-full max-w-[260px] sm:max-w-[300px] border-2 border-borde"></div>
-              <div class="mt-4 flex flex-col items-center gap-2">
-                <span id="abc-detalle-palabra-texto" class="text-3xl sm:text-4xl font-extrabold text-carbon tracking-wide">MAMÁ</span>
-                <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-salvia-suave text-salvia-oscuro font-bold text-lg">
-                  <span class="icono-slot" data-icono="volume-2" data-icon-size="22"></span>
+              <div id="abc-detalle-media" class="media-marco w-[112px] sm:w-[152px] md:w-full md:max-w-[300px] flex-shrink-0 border-2 border-borde"></div>
+              <div class="flex flex-col items-start md:items-center gap-1.5 sm:gap-2 min-w-0">
+                <span id="abc-detalle-palabra-texto" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-carbon tracking-wide leading-tight truncate max-w-full">MAMÁ</span>
+                <span class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-salvia-suave text-salvia-oscuro font-bold text-sm sm:text-lg whitespace-nowrap">
+                  <span class="icono-slot" data-icono="volume-2" data-icon-size="18"></span>
                   <span>Escuchar palabra</span>
                 </span>
               </div>
             </button>
           </div>
 
-          <!-- Navegación tranquila entre letras habilitadas -->
-          <div class="flex items-center justify-between gap-4">
-            <button id="abc-btn-anterior" type="button" class="btn-nino tarjeta-calma flex-1 max-w-[210px] flex items-center justify-center gap-2 font-bold text-lg text-carbon hover:border-pizarra cursor-pointer" aria-label="Letra anterior">
-              <span class="icono-slot" data-icono="chevron-left" data-icon-size="32"></span>
+          <!-- Navegación tranquila entre letras habilitadas (fija al fondo en móvil para nunca ocultarse) -->
+          <div class="abc-nav-inferior flex items-center justify-between gap-3 sm:gap-4">
+            <button id="abc-btn-anterior" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma flex-1 max-w-[210px] flex items-center justify-center gap-2 font-bold text-base sm:text-lg text-carbon hover:border-pizarra cursor-pointer" aria-label="Letra anterior">
+              <span class="icono-slot" data-icono="chevron-left" data-icon-size="28"></span>
               <span>Anterior</span>
             </button>
-            <button id="abc-btn-siguiente" type="button" class="btn-nino tarjeta-calma flex-1 max-w-[210px] flex items-center justify-center gap-2 font-bold text-lg text-carbon hover:border-pizarra cursor-pointer" aria-label="Siguiente letra">
+            <button id="abc-btn-siguiente" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma flex-1 max-w-[210px] flex items-center justify-center gap-2 font-bold text-base sm:text-lg text-carbon hover:border-pizarra cursor-pointer" aria-label="Siguiente letra">
               <span>Siguiente</span>
-              <span class="icono-slot" data-icono="chevron-right" data-icon-size="32"></span>
+              <span class="icono-slot" data-icono="chevron-right" data-icon-size="28"></span>
             </button>
           </div>
         </div>
@@ -1677,30 +1729,30 @@
             <div class="flex flex-col gap-2">
               <div class="flex items-center justify-between text-sm font-bold text-carbon">
                 <span>Velocidad pausada</span>
-                <span id="valor-velocidad" class="text-pizarra">0.80×</span>
+                <span id="valor-velocidad" class="text-pizarra">0.90×</span>
               </div>
-              <input id="range-velocidad" type="range" min="0.55" max="1.10" step="0.05" value="0.80" class="slider-calma" />
+              <input id="range-velocidad" type="range" min="0.65" max="1.10" step="0.05" value="0.90" class="slider-calma" />
               <div class="flex justify-between text-xs text-carbon-suave">
                 <span>Muy pausada</span>
-                <span>Normal</span>
+                <span>Natural (0.90×)</span>
               </div>
             </div>
 
             <div class="flex flex-col gap-2">
               <div class="flex items-center justify-between text-sm font-bold text-carbon">
-                <span>Tono amigable</span>
-                <span id="valor-tono" class="text-pizarra">1.05</span>
+                <span>Tono natural</span>
+                <span id="valor-tono" class="text-pizarra">1.00</span>
               </div>
-              <input id="range-tono" type="range" min="0.85" max="1.20" step="0.05" value="1.05" class="slider-calma" />
+              <input id="range-tono" type="range" min="0.90" max="1.15" step="0.05" value="1.00" class="slider-calma" />
               <div class="flex justify-between text-xs text-carbon-suave">
-                <span>Grave suave</span>
-                <span>Cálido agudo</span>
+                <span>Más grave</span>
+                <span>Natural (1.00, menos robótico)</span>
               </div>
             </div>
           </div>
 
-          <p class="text-xs text-carbon-suave bg-arena rounded-xl px-4 py-3">
-            Cuando grabas tu propia voz en la pestaña <strong>Letras</strong> o <strong>Palabras Cortas</strong>, la aplicación siempre priorizará tu voz real sobre la voz del navegador.
+          <p class="text-xs text-carbon-suave bg-arena rounded-xl px-4 py-3 leading-relaxed">
+            La voz automática depende del navegador y del celular/PC (en Android o Chrome a veces solo trae voces locales robóticas). Dejar el <strong>tono en 1.00</strong> y la <strong>velocidad en 0.90×</strong> evita distorsión, y grabar tu propia voz en <strong>Letras</strong> o <strong>Palabras Cortas</strong> siempre suena cálido e idéntico en todos los dispositivos.
           </p>
         </div>
 
@@ -2968,15 +3020,15 @@
           };
         });
         return {
-          version: 5,
+          version: 6,
           learningLevel: 'inicio',       // 'inicio' | 'puente' | 'explorador' | 'custom'
           learningLevelChosen: false,    // Muestra selector inicial la primera vez para no saturar
           askLevelOnStart: false,        // Opcional: preguntar nivel en cada inicio (tablets compartidas)
           caseMode: 'upper',             // 'upper' | 'lower'
           showGridPictures: true,        // Muestra mini dibujo + palabra en la cuadrícula de Letras
           showCasePair: true,            // Muestra la letra par (M/m) sutilmente en la vista ampliada
-          speechRate: 0.80,              // Velocidad pausada por defecto
-          speechPitch: 1.05,             // Tono amigable
+          speechRate: 0.90,              // Velocidad pausada sin estiramiento robótico
+          speechPitch: 1.00,             // Tono natural 1.00 (evita distorsión metálica DSP)
           selectedVoiceURI: '',          // Vacío = autoselección prioritaria LatAm
           letterSpeakMode: 'name',       // 'name' | 'phoneme' | 'name_word'
           wordLevel: 1,                  // 1 (falta 1 letra) | 2 (toda la palabra)
@@ -3173,8 +3225,13 @@
         base.caseMode = raw.caseMode === 'lower' ? 'lower' : 'upper';
         base.showGridPictures = raw.showGridPictures !== false;
         base.showCasePair = raw.showCasePair !== false;
-        base.speechRate = limitarNumero(raw.speechRate, 0.55, 1.10, 0.80);
-        base.speechPitch = limitarNumero(raw.speechPitch, 0.85, 1.20, 1.05);
+        base.speechRate = limitarNumero(raw.speechRate, 0.65, 1.10, 0.90);
+        base.speechPitch = limitarNumero(raw.speechPitch, 0.90, 1.15, 1.00);
+        // Migra los valores por defecto antiguos (0.80 / 1.05) a valores más naturales (0.90 / 1.00)
+        if (Number(raw.version) < 6 && Math.abs(base.speechRate - 0.80) < 0.01 && Math.abs(base.speechPitch - 1.05) < 0.01) {
+          base.speechRate = 0.90;
+          base.speechPitch = 1.00;
+        }
         base.selectedVoiceURI = typeof raw.selectedVoiceURI === 'string' ? raw.selectedVoiceURI.slice(0, 200) : '';
         base.letterSpeakMode = ['name', 'phoneme', 'name_word'].includes(raw.letterSpeakMode) ? raw.letterSpeakMode : 'name';
         base.wordLevel = raw.wordLevel === 2 ? 2 : 1;
@@ -3453,8 +3510,11 @@
         else if (lang === 'es' && !esEspana) score += 60;
         else if (esEspana) score += 20;
 
-        // Ligera preferencia por voces naturales/neuronales si existen
-        if (/(natural|online|google|neural|enhanced|premium)/.test(nombre)) score += 12;
+        // Prioriza fuertemente voces neuronales/naturales y penaliza motores robóticos locales
+        if (/(natural|neural|online|wavenet|chirp|enhanced|premium|multilingual)/.test(nombre)) score += 90;
+        else if (/google/.test(nombre)) score += 45;
+        if (voz.localService === false) score += 18;
+        if (/(compact|espeak|festival|pico|mbrola|eloquence)/.test(nombre)) score -= 80;
         return score;
       }
 
@@ -3507,7 +3567,8 @@
           latam.forEach(({ voz }) => {
             const opt = document.createElement('option');
             opt.value = voz.voiceURI;
-            opt.textContent = `${voz.name} (${voz.lang})`;
+            const esNatural = /(natural|neural|online|google|enhanced|premium|wavenet|chirp)/i.test(voz.name || '');
+            opt.textContent = `${voz.name} (${voz.lang})${esNatural ? ' · Natural' : ''}`;
             grupo.appendChild(opt);
           });
           select.appendChild(grupo);
@@ -3519,7 +3580,8 @@
           otrasEs.forEach(({ voz }) => {
             const opt = document.createElement('option');
             opt.value = voz.voiceURI;
-            opt.textContent = `${voz.name} (${voz.lang})`;
+            const esNatural = /(natural|neural|online|google|enhanced|premium|wavenet|chirp)/i.test(voz.name || '');
+            opt.textContent = `${voz.name} (${voz.lang})${esNatural ? ' · Natural' : ''}`;
             grupo.appendChild(opt);
           });
           select.appendChild(grupo);
@@ -4396,7 +4458,7 @@
           btn.addEventListener('click', () => {
             cancelarSecuenciaSilabas();
             btn.classList.add('hablando');
-            hablarTextoConVelocidad(btn.getAttribute('data-silaba-txt').toLocaleLowerCase('es'), Math.max(0.55, estado.speechRate - 0.1));
+            hablarTextoConVelocidad(btn.getAttribute('data-silaba-txt').toLocaleLowerCase('es'), Math.max(0.82, estado.speechRate - 0.05));
             const t = setTimeout(() => btn.classList.remove('hablando'), 750);
             silabasTimers.push(t);
           });
@@ -4437,7 +4499,7 @@
           const t = setTimeout(() => {
             chips.forEach(c => c.classList.remove('hablando'));
             if (chips[idx]) chips[idx].classList.add('hablando');
-            hablarTextoConVelocidad(s.toLocaleLowerCase('es'), Math.max(0.55, estado.speechRate - 0.12));
+            hablarTextoConVelocidad(s.toLocaleLowerCase('es'), Math.max(0.82, estado.speechRate - 0.06));
           }, idx * pasoMs);
           silabasTimers.push(t);
         });
@@ -6938,12 +7000,12 @@
           guardarEstado();
         });
         document.getElementById('range-velocidad').addEventListener('input', ev => {
-          estado.speechRate = limitarNumero(ev.target.value, 0.55, 1.10, 0.80);
+          estado.speechRate = limitarNumero(ev.target.value, 0.65, 1.10, 0.90);
           document.getElementById('valor-velocidad').textContent = `${estado.speechRate.toFixed(2)}×`;
           guardarEstado();
         });
         document.getElementById('range-tono').addEventListener('input', ev => {
-          estado.speechPitch = limitarNumero(ev.target.value, 0.85, 1.20, 1.05);
+          estado.speechPitch = limitarNumero(ev.target.value, 0.90, 1.15, 1.00);
           document.getElementById('valor-tono').textContent = estado.speechPitch.toFixed(2);
           guardarEstado();
         });
