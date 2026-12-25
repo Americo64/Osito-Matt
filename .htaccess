@@ -1,0 +1,11 @@
+# Configuración Apache / XAMPP para servir la PWA con tipos MIME y caché correctos
+AddType application/manifest+json .webmanifest
+AddType application/json .json
+AddType application/javascript .js
+AddType image/svg+xml .svg
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|manifest\.json|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

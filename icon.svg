@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Osito Matt">
+  <rect width="512" height="512" rx="112" fill="#FAF8F5"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="#FFFFFF" stroke="#E2DBD0" stroke-width="8"/>
+  <circle cx="256" cy="264" r="168" fill="#EDF4F1" stroke="#6B9080" stroke-width="12"/>
+  <!-- Orejas del osito -->
+  <circle cx="176" cy="176" r="46" fill="#C49A76"/>
+  <circle cx="336" cy="176" r="46" fill="#C49A76"/>
+  <circle cx="176" cy="176" r="24" fill="#E6CCB2"/>
+  <circle cx="336" cy="176" r="24" fill="#E6CCB2"/>
+  <!-- Cabeza serena -->
+  <ellipse cx="256" cy="266" rx="112" ry="102" fill="#C49A76"/>
+  <!-- Hocico suave -->
+  <ellipse cx="256" cy="296" rx="50" ry="38" fill="#E8D2BC"/>
+  <!-- Ojos tranquilos -->
+  <circle cx="214" cy="248" r="13" fill="#2D3748"/>
+  <circle cx="298" cy="248" r="13" fill="#2D3748"/>
+  <circle cx="210" cy="244" r="4" fill="#FFFFFF"/>
+  <circle cx="294" cy="244" r="4" fill="#FFFFFF"/>
+  <!-- Nariz y sonrisa amable -->
+  <ellipse cx="256" cy="284" rx="18" ry="13" fill="#5D4838"/>
+  <path d="M236 306 Q256 324 276 306" fill="none" stroke="#5D4838" stroke-width="9" stroke-linecap="round"/>
+  <!-- Pañuelo / insignia azul pizarra con la M de Matt -->
+  <circle cx="364" cy="364" r="56" fill="#4A6FA5" stroke="#FFFFFF" stroke-width="10"/>
+  <path d="M338 386 V344 L364 370 L390 344 V386" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
