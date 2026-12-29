@@ -1820,7 +1820,6 @@
             <div>
               <h2 class="text-lg font-extrabold text-carbon">Voz de lectura (natural en móvil y tablet)</h2>
               <p id="estado-voz-latam" class="text-sm text-carbon-suave">Buscando voces naturales en español de Latinoamérica...</p>
-              <span id="badge-paquete-audio" class="inline-block mt-1.5 px-3 py-1 rounded-full bg-arena text-carbon-suave text-xs font-bold">Paquete ./audio/: verificando...</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap self-start">
               <button id="btn-voz-natural-auto" type="button" class="px-4 py-2.5 rounded-2xl bg-salvia-suave text-salvia-oscuro border border-salvia font-bold text-xs sm:text-sm cursor-pointer">
@@ -3612,58 +3611,6 @@
       let vocesOrdenadas = [];
       const esMovilOTablet = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
       let audioDesbloqueado = false;
-      // Paquete local opcional de audios naturales (./audio/index.json -> sin errores 404)
-      let paqueteAudio = { voice: '', files: {} };
-
-      function slugAudio(texto) {
-        return String(texto ?? '')
-          .toLocaleLowerCase('es')
-          .replace(/ñ/g, 'ny')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-z0-9]+/g, '_')
-          .replace(/^_+|_+$/g, '');
-      }
-
-      function obtenerClipLocal(tipo, texto) {
-        const key = `${tipo}:${slugAudio(texto)}`;
-        const url = paqueteAudio.files && paqueteAudio.files[key];
-        return (typeof url === 'string' && url.startsWith('./audio/')) ? url : null;
-      }
-
-      function actualizarBadgePaqueteAudio() {
-        const badge = document.getElementById('badge-paquete-audio');
-        if (!badge) return;
-        const total = Object.keys(paqueteAudio.files || {}).length;
-        if (total > 0) {
-          badge.className = 'inline-block mt-1.5 px-3 py-1 rounded-full bg-salvia-suave text-salvia-oscuro text-xs font-bold';
-          badge.textContent = `Paquete ./audio/ activo: ${total} voces naturales${paqueteAudio.voice ? ' · ' + paqueteAudio.voice : ''}`;
-        } else {
-          badge.className = 'inline-block mt-1.5 px-3 py-1 rounded-full bg-arena text-carbon-suave text-xs font-bold';
-          badge.textContent = 'Sin paquete ./audio/ · Usa voz grabada o del dispositivo';
-        }
-      }
-
-      async function cargarPaqueteAudioLocal() {
-        if (location.protocol === 'file:') {
-          actualizarBadgePaqueteAudio();
-          return;
-        }
-        try {
-          const res = await fetch('./audio/index.json', { cache: 'no-cache' });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.files && typeof data.files === 'object') {
-            paqueteAudio = {
-              voice: typeof data.voice === 'string' ? data.voice.slice(0, 80) : '',
-              files: data.files
-            };
-          }
-        } catch (_) {
-          // Si no hay paquete local, continúa limpiamente con voz grabada o TTS
-        }
-        actualizarBadgePaqueteAudio();
-      }
 
       // Desbloquea Web Audio, HTML5 Audio y recarga voces en el primer toque (iOS Safari / Chrome Android)
       function desbloquearAudioMovil() {
@@ -3816,20 +3763,9 @@
       // Mantiene referencia viva para evitar recolección de basura prematura en Chrome
       let utteranceViva = null;
 
-      // Reproduce usando prioridad: 1) Voz grabada -> 2) Clip natural ./audio/ -> 3) TTS móvil optimizado
+      // Reproduce usando prioridad: 1) Voz grabada de mamá/papá -> 2) TTS optimizado para móvil y tablet
       function hablarTexto(texto, onFin) {
-        const limpio = String(texto ?? '').trim();
-        if (!limpio) {
-          if (onFin) onFin();
-          return;
-        }
-        // Si existe una frase o palabra exacta en el paquete natural ./audio/, la usa primero
-        const clipFrase = obtenerClipLocal('phrase', limpio) || obtenerClipLocal('word', limpio);
-        if (clipFrase) {
-          reproducirAudioUrl(clipFrase, () => hablarSoloTTS(limpio, estado.speechRate, onFin), onFin);
-          return;
-        }
-        hablarSoloTTS(limpio, estado.speechRate, onFin);
+        hablarSoloTTS(texto, estado.speechRate, onFin);
       }
 
       function hablarSoloTTS(texto, rateOverride, onFin) {
@@ -3963,16 +3899,13 @@
         const cfg = estado.letters[letter];
         if (!cfg) return;
         const audioLetra = medios[`letter_audio_letter:${letter}`];
-        const clipLetra = obtenerClipLocal('letter', letter);
-        const clipPalabra = obtenerClipLocal('word', cfg.word);
 
         if (audioLetra && (forzarSoloNombre || estado.letterSpeakMode !== 'name_word')) {
           reproducirAudioUrl(audioLetra, () => hablarSoloTTS(cfg.name.toLocaleLowerCase('es'), estado.speechRate, onFin), onFin);
           return;
         }
         if (forzarSoloNombre || estado.letterSpeakMode === 'name') {
-          if (clipLetra) reproducirAudioUrl(clipLetra, () => hablarSoloTTS(cfg.name.toLocaleLowerCase('es'), estado.speechRate, onFin), onFin);
-          else hablarSoloTTS(cfg.name.toLocaleLowerCase('es'), estado.speechRate, onFin);
+          hablarSoloTTS(cfg.name.toLocaleLowerCase('es'), estado.speechRate, onFin);
         } else if (estado.letterSpeakMode === 'phoneme') {
           hablarSoloTTS(cfg.phoneme.toLocaleLowerCase('es'), estado.speechRate, onFin);
         } else {
@@ -3980,10 +3913,6 @@
           const texto = `${cfg.name} de ${cfg.word.toLocaleLowerCase('es')}`;
           if (audioLetra) {
             reproducirAudioUrl(audioLetra, () => hablarSoloTTS(texto, estado.speechRate, onFin), onFin);
-          } else if (clipLetra && clipPalabra) {
-            reproducirAudioUrl(clipLetra, () => hablarSoloTTS(texto, estado.speechRate, onFin), () => {
-              setTimeout(() => reproducirAudioUrl(clipPalabra, null, onFin), 170);
-            });
           } else {
             hablarSoloTTS(texto, estado.speechRate, onFin);
           }
@@ -3993,7 +3922,7 @@
       function pronunciarPalabraDeLetra(letter, onFin) {
         const cfg = estado.letters[letter];
         if (!cfg) return;
-        const audioPal = medios[`letter_audio_word:${letter}`] || obtenerClipLocal('word', cfg.word);
+        const audioPal = medios[`letter_audio_word:${letter}`];
         // Siempre en minúscula para que el motor TTS no deletree siglas en mayúsculas
         reproducirAudioDataUrl(audioPal, cfg.word.toLocaleLowerCase('es'), onFin);
       }
@@ -4001,8 +3930,7 @@
       function pronunciarPalabraModulo2(wordObj, onFin) {
         if (!wordObj) return;
         const info = obtenerAudioDePalabra(wordObj);
-        const clip = info.src || obtenerClipLocal('word', wordObj.text);
-        reproducirAudioDataUrl(clip, wordObj.text.toLocaleLowerCase('es'), onFin);
+        reproducirAudioDataUrl(info.src, wordObj.text.toLocaleLowerCase('es'), onFin);
       }
 
       /* =====================================================================
@@ -4765,17 +4693,12 @@
       function reproducirFraseDosPalabras(p1, p2) {
         const info1 = p1 ? obtenerFotoYAudioTextoFrase(p1) : { audio: null };
         const info2 = p2 ? obtenerFotoYAudioTextoFrase(p2) : { audio: null };
-        const clip1 = info1.audio || (p1 ? obtenerClipLocal('word', p1) : null);
-        const clip2 = info2.audio || (p2 ? obtenerClipLocal('word', p2) : null);
 
         if (p1 && p2) {
-          const clipFraseExacta = (!info1.audio && !info2.audio) ? obtenerClipLocal('phrase', `${p1} ${p2}`) : null;
-          if (clipFraseExacta) {
-            reproducirAudioUrl(clipFraseExacta, () => hablarSoloTTS(`${p1.toLocaleLowerCase('es')} ${p2.toLocaleLowerCase('es')}`));
-          } else if (clip1 && clip2) {
-            // Reproduce en secuencia natural con pausa breve (voz grabada o paquete ./audio/)
-            reproducirAudioUrl(clip1, () => hablarSoloTTS(`${p1.toLocaleLowerCase('es')} ${p2.toLocaleLowerCase('es')}`), () => {
-              setTimeout(() => reproducirAudioUrl(clip2, () => hablarSoloTTS(p2.toLocaleLowerCase('es'))), 170);
+          if (info1.audio && info2.audio) {
+            // Reproduce ambas grabaciones reales de mamá/papá en secuencia natural
+            reproducirAudioUrl(info1.audio, () => hablarSoloTTS(`${p1.toLocaleLowerCase('es')} ${p2.toLocaleLowerCase('es')}`), () => {
+              setTimeout(() => reproducirAudioUrl(info2.audio, () => hablarSoloTTS(p2.toLocaleLowerCase('es'))), 170);
             });
           } else {
             // Prosodia natural con voz latinoamericana pausada
@@ -4783,9 +4706,9 @@
           }
           registrarProgresoDiscreto('phrasesBuilt');
         } else if (p1) {
-          reproducirAudioDataUrl(clip1, p1.toLocaleLowerCase('es'));
+          reproducirAudioDataUrl(info1.audio, p1.toLocaleLowerCase('es'));
         } else if (p2) {
-          reproducirAudioDataUrl(clip2, p2.toLocaleLowerCase('es'));
+          reproducirAudioDataUrl(info2.audio, p2.toLocaleLowerCase('es'));
         }
       }
 
@@ -7717,7 +7640,6 @@
 
         // Recarga segura de fuentes y Lucide
         renderizarIconos(document);
-        cargarPaqueteAudioLocal();
         configurarPWA();
 
         // Respeta accesos directos de la PWA (?modulo=abecedario|palabras|frases|trazos|terapia)

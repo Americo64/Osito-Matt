@@ -1,9 +1,8 @@
 /* Service Worker · Osito Matt (PWA completa con soporte offline real) */
-const CACHE_NAME = 'osito-matt-v13';
+const CACHE_NAME = 'osito-matt-v14';
 const CORE_ASSETS = [
   './index.html',
   './manifest.json',
-  './audio/index.json',
   './icon.svg',
   './icon-180.png',
   './icon-192.png',
@@ -75,13 +74,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Manifest e índice de audios locales: red primero para detectar voces nuevas
+  // Manifest y recursos del mismo origen
   if (url.origin === self.location.origin) {
-    if (
-      url.pathname.endsWith('manifest.json')
-      || url.pathname.endsWith('manifest.webmanifest')
-      || url.pathname.endsWith('/audio/index.json')
-    ) {
+    if (url.pathname.endsWith('manifest.json') || url.pathname.endsWith('manifest.webmanifest')) {
       event.respondWith(
         fetch(req)
           .then(res => {
