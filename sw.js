@@ -1,5 +1,5 @@
 /* Service Worker · Osito Matt (PWA completa con soporte offline real) */
-const CACHE_NAME = 'osito-matt-v9';
+const CACHE_NAME = 'osito-matt-v12';
 const CORE_ASSETS = [
   './index.html',
   './manifest.json',

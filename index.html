@@ -92,7 +92,8 @@
       margin: 0;
       padding: 0;
       min-height: 100dvh;
-      background-color: var(--crema);
+      background: linear-gradient(180deg, #FAF8F5 0%, #F4EFE7 100%);
+      background-attachment: fixed;
       color: var(--carbon);
       font-family: "Nunito", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
       overscroll-behavior: none;
@@ -156,7 +157,7 @@
     }
 
     .btn-nino:active {
-      transform: scale(0.97);
+      transform: translateY(1.5px) scale(0.98);
     }
 
     .btn-nino:focus-visible,
@@ -167,23 +168,67 @@
       outline-offset: 2px;
     }
 
+    /* Acabado táctil suave tipo bloque Montessori (elevación calma + borde inferior sutil) */
     .tarjeta-calma {
       background-color: var(--hueso);
       border: 2px solid var(--borde);
-      box-shadow: var(--sombra-suave);
+      box-shadow: 0 3px 0 rgba(220, 212, 199, 0.78), var(--sombra-suave);
       border-radius: 26px;
     }
 
     .tarjeta-calma-activa {
       border-color: var(--pizarra) !important;
       background-color: var(--pizarra-suave) !important;
-      box-shadow: 0 0 0 4px rgba(74, 111, 165, 0.14), var(--sombra-media) !important;
+      box-shadow: 0 3px 0 rgba(74, 111, 165, 0.35), 0 0 0 4px rgba(74, 111, 165, 0.14), var(--sombra-media) !important;
     }
 
     .tarjeta-calma-salvia {
       border-color: var(--salvia) !important;
       background-color: var(--salvia-suave) !important;
-      box-shadow: 0 0 0 4px rgba(107, 144, 128, 0.16), var(--sombra-media) !important;
+      box-shadow: 0 3px 0 rgba(107, 144, 128, 0.38), 0 0 0 4px rgba(107, 144, 128, 0.16), var(--sombra-media) !important;
+    }
+
+    /* Control segmentado sereno (Armar | Frases, Letras | Palabras) */
+    .segmentado-calma {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9999px;
+      background-color: var(--arena);
+      border: 1.5px solid var(--borde);
+      box-shadow: inset 0 1px 2px rgba(45, 55, 72, 0.05);
+    }
+    .segmentado-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--carbon-suave);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: all var(--transicion-calma);
+    }
+    .segmentado-btn[aria-pressed="true"] {
+      background-color: #FFFFFF;
+      color: var(--pizarra);
+      box-shadow: 0 2px 6px rgba(45, 55, 72, 0.09);
+    }
+
+    .sin-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .sin-scrollbar::-webkit-scrollbar {
+      display: none;
     }
 
     /* Pestañas de navegación del Modo Niño (4 módulos + candado sin desborde en 360px) */
@@ -222,7 +267,7 @@
       background-color: var(--pizarra);
       color: #FFFFFF;
       border-color: var(--pizarra);
-      box-shadow: var(--sombra-media);
+      box-shadow: 0 3px 0 #35527D, var(--sombra-media);
     }
 
     .nav-tab-nino[aria-selected="false"]:hover {
@@ -273,13 +318,19 @@
       position: relative;
       width: 100%;
       flex: 1 1 auto;
-      min-height: 290px;
+      min-height: 215px;
       background-color: var(--hueso);
       border: 2px solid var(--borde);
-      border-radius: 28px;
+      border-radius: 24px;
       box-shadow: var(--sombra-suave);
       overflow: hidden;
       touch-action: none;
+    }
+    @media (min-width: 640px) {
+      .canvas-contenedor {
+        min-height: 290px;
+        border-radius: 28px;
+      }
     }
 
     .canvas-capa {
@@ -319,8 +370,10 @@
     }
 
     .casilla-palabra.siguiente {
+      border-style: solid;
       border-color: var(--pizarra);
       background-color: var(--pizarra-suave);
+      box-shadow: inset 0 -4px 0 rgba(74, 111, 165, 0.35), var(--sombra-suave);
     }
 
     .casilla-palabra.llena {
@@ -468,10 +521,10 @@
        MÓDULO 4: TERAPIA OCUPACIONAL (Caminos, Burbujas, Clasificar, Respirar)
        ===================================================================== */
     .to-subtab {
-      min-width: 85px;
-      min-height: 85px;
+      min-width: 0;
+      min-height: 58px;
       flex: 1 1 0;
-      border-radius: 22px;
+      border-radius: 16px;
       border: 2px solid var(--borde);
       background-color: var(--hueso);
       color: var(--carbon-suave);
@@ -483,21 +536,47 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 8px 10px;
+      gap: 2px;
+      padding: 6px 4px;
       font-weight: 700;
       cursor: pointer;
       transition: all var(--transicion-calma);
+    }
+    @media (min-width: 640px) {
+      .to-subtab {
+        min-width: 85px;
+        min-height: 85px;
+        border-radius: 22px;
+        gap: 4px;
+        padding: 8px 10px;
+      }
     }
     .to-subtab[aria-selected="true"] {
       background-color: var(--salvia);
       color: #FFFFFF;
       border-color: var(--salvia);
-      box-shadow: var(--sombra-media);
+      box-shadow: 0 3px 0 #4B6A5C, var(--sombra-media);
     }
     .to-subtab[aria-selected="false"]:hover {
       border-color: var(--salvia);
       color: var(--salvia-oscuro);
+    }
+
+    /* Botones compactos de barra de herramientas en Caminos solo en móvil (< 640px) */
+    @media (max-width: 639px) {
+      .to-toolbar-btn {
+        min-width: 46px !important;
+        min-height: 52px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        border-radius: 16px !important;
+      }
+      .to-camino-titulo-caja {
+        min-height: 52px !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        border-radius: 16px !important;
+      }
     }
 
     /* Burbujas calmadas de pinza digital */
@@ -505,13 +584,19 @@
       position: relative;
       width: 100%;
       flex: 1 1 auto;
-      min-height: 330px;
-      border-radius: 28px;
+      min-height: 270px;
+      border-radius: 24px;
       background: linear-gradient(180deg, #F1F5F8 0%, #FAF8F5 100%);
       border: 2px solid var(--borde);
       box-shadow: var(--sombra-suave);
       overflow: hidden;
       touch-action: manipulation;
+    }
+    @media (min-width: 640px) {
+      .burbujas-area {
+        min-height: 330px;
+        border-radius: 28px;
+      }
     }
     .burbuja-calma {
       position: absolute;
@@ -624,11 +709,17 @@
     /* Círculo de respiración guiada (autorregulación sensorial) */
     .respirar-escenario {
       position: relative;
-      width: min(76vw, 310px);
-      height: min(76vw, 310px);
+      width: min(64vw, 240px);
+      height: min(64vw, 240px);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .respirar-escenario {
+        width: min(76vw, 310px);
+        height: min(76vw, 310px);
+      }
     }
     .respirar-anillo-ext {
       position: absolute;
@@ -807,8 +898,8 @@
       box-shadow: 0 0 0 4px rgba(107, 144, 128, 0.16), var(--sombra-media);
     }
     .frase-slot {
-      min-width: 112px;
-      min-height: 112px;
+      min-width: 0;
+      min-height: 92px;
       flex: 1 1 0;
       max-width: 210px;
       border-radius: 20px;
@@ -819,25 +910,32 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 8px;
+      padding: 6px;
       cursor: pointer;
       touch-action: manipulation;
       transition: all var(--transicion-calma);
+    }
+    @media (min-width: 640px) {
+      .frase-slot {
+        min-width: 112px;
+        min-height: 112px;
+        padding: 8px;
+      }
     }
     .frase-slot.lleno {
       border-style: solid;
       border-color: var(--pizarra);
       background-color: #FFFFFF;
-      box-shadow: var(--sombra-suave);
+      box-shadow: 0 3px 0 rgba(74, 111, 165, 0.25), var(--sombra-suave);
     }
     .frase-tarjeta {
-      min-width: 88px;
-      min-height: 108px;
-      border-radius: 20px;
-      border: 2.5px solid var(--borde);
+      min-width: 0;
+      min-height: 92px;
+      border-radius: 18px;
+      border: 2px solid var(--borde);
       background-color: #FFFFFF;
-      box-shadow: var(--sombra-suave);
-      padding: 8px;
+      box-shadow: 0 3px 0 rgba(220, 212, 199, 0.72), var(--sombra-suave);
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -846,6 +944,18 @@
       cursor: pointer;
       touch-action: manipulation;
       transition: all var(--transicion-calma);
+    }
+    @media (min-width: 640px) {
+      .frase-tarjeta {
+        min-width: 88px;
+        min-height: 108px;
+        border-radius: 20px;
+        border-width: 2.5px;
+        padding: 8px;
+      }
+    }
+    .frase-tarjeta:active {
+      transform: translateY(1.5px) scale(0.98);
     }
     .frase-tarjeta.inicio {
       border-color: #CAD8EB;
@@ -1240,41 +1350,43 @@
            MÓDULO 2: CONSTRUCTOR DE PALABRAS + TIRA DE FRASES (2 PALABRAS)
            ================================================================ -->
       <section id="modulo-palabras" class="hidden flex-1 flex flex-col justify-between gap-3 sm:gap-4 vista-panel" aria-label="Palabras y Frases">
-        <!-- Switch calmado entre Armar Palabra y Frases de 2 palabras -->
-        <div class="flex items-center justify-center gap-2 flex-wrap">
-          <button id="pal-modo-armar" type="button" class="chip-calma" aria-pressed="true">
-            <span class="icono-slot" data-icono="blocks" data-icon-size="18"></span>
-            <span>Armar palabra</span>
-          </button>
-          <button id="pal-modo-frases" type="button" class="chip-calma" aria-pressed="false">
-            <span class="icono-slot" data-icono="message-circle" data-icon-size="18"></span>
-            <span>Frases (2 palabras)</span>
-          </button>
+        <!-- Control segmentado sereno: Armar palabra | Frases (2 palabras) -->
+        <div class="flex items-center justify-center">
+          <div class="segmentado-calma" role="group" aria-label="Modo de palabras">
+            <button id="pal-modo-armar" type="button" class="segmentado-btn" aria-pressed="true">
+              <span class="icono-slot" data-icono="blocks" data-icon-size="17"></span>
+              <span>Armar palabra</span>
+            </button>
+            <button id="pal-modo-frases" type="button" class="segmentado-btn" aria-pressed="false">
+              <span class="icono-slot" data-icono="message-circle" data-icon-size="17"></span>
+              <span>Frases (2)</span>
+            </button>
+          </div>
         </div>
 
-        <!-- 2.1 VISTA ARMAR PALABRA (con apoyo silábico) -->
-        <div id="pal-vista-armar" class="flex-1 flex flex-col justify-between gap-3.5 sm:gap-4">
+        <!-- 2.1 VISTA ARMAR PALABRA (horizontal compacto en móvil para evitar scroll) -->
+        <div id="pal-vista-armar" class="flex-1 flex flex-col justify-between gap-2.5 sm:gap-4">
         <!-- Parte superior: navegación suave + imagen grande tocable -->
-        <div class="flex items-center justify-between gap-2 sm:gap-5">
-          <button id="pal-btn-anterior" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Palabra anterior">
-            <span class="icono-slot" data-icono="chevron-left" data-icon-size="34"></span>
+        <div class="flex items-center justify-between gap-1.5 sm:gap-5">
+          <button id="pal-btn-anterior" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Palabra anterior">
+            <span class="icono-slot" data-icono="chevron-left" data-icon-size="28"></span>
           </button>
 
           <button id="pal-imagen-card" type="button"
-            class="btn-nino tarjeta-calma flex-1 max-w-[460px] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-center gap-4 cursor-pointer hover:border-salvia"
+            class="btn-nino tarjeta-calma flex-1 max-w-[460px] p-2.5 sm:p-5 flex flex-row items-center justify-center gap-3 sm:gap-4 cursor-pointer hover:border-salvia min-w-0"
             aria-label="Escuchar la palabra">
-            <div id="pal-media" class="media-marco w-[132px] sm:w-[146px] flex-shrink-0 border-2 border-borde"></div>
-            <div class="flex flex-col items-center sm:items-start gap-2.5 text-center sm:text-left">
-              <span id="pal-etiqueta-nivel" class="px-3.5 py-1 rounded-full bg-arena text-carbon-suave text-sm font-bold">Nivel 1</span>
-              <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-salvia-suave text-salvia-oscuro font-bold text-lg">
-                <span class="icono-slot" data-icono="volume-2" data-icon-size="24"></span>
+            <div id="pal-media" class="media-marco w-[84px] sm:w-[138px] flex-shrink-0 border-2 border-borde"></div>
+            <div class="flex flex-col items-start gap-1.5 sm:gap-2.5 text-left min-w-0">
+              <span id="pal-etiqueta-nivel" class="px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-arena text-carbon-suave text-[11px] sm:text-sm font-bold whitespace-nowrap">Nivel 1</span>
+              <span class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-salvia-suave text-salvia-oscuro font-bold text-sm sm:text-lg whitespace-nowrap">
+                <span class="icono-slot" data-icono="volume-2" data-icon-size="18"></span>
                 <span>Escuchar</span>
               </span>
             </div>
           </button>
 
-          <button id="pal-btn-siguiente" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Siguiente palabra">
-            <span class="icono-slot" data-icono="chevron-right" data-icon-size="34"></span>
+          <button id="pal-btn-siguiente" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Siguiente palabra">
+            <span class="icono-slot" data-icono="chevron-right" data-icon-size="28"></span>
           </button>
         </div>
 
@@ -1303,27 +1415,27 @@
           </button>
         </div>
 
-        <!-- Mensaje sereno de palabra completada (sin estridencias) -->
-        <div id="pal-completado-barra" class="hidden flex flex-wrap items-center justify-center gap-3 sm:gap-4 py-1 vista-panel">
+        <!-- Mensaje sereno de palabra completada (fijo abajo en móvil para nunca ocultarse) -->
+        <div id="pal-completado-barra" class="hidden abc-nav-inferior flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 py-1 vista-panel">
           <button id="pal-btn-repetir-audio" type="button"
-            class="btn-nino bg-salvia text-white rounded-[22px] px-7 font-extrabold text-xl flex items-center justify-center gap-2.5 shadow-sm hover:bg-salvia-oscuro cursor-pointer">
-            <span class="icono-slot" data-icono="volume-2" data-icon-size="28"></span>
+            class="btn-nino btn-nino-movil-compacto bg-salvia text-white rounded-[20px] sm:rounded-[22px] px-5 sm:px-7 font-extrabold text-lg sm:text-xl flex items-center justify-center gap-2 shadow-sm hover:bg-salvia-oscuro cursor-pointer">
+            <span class="icono-slot" data-icono="volume-2" data-icon-size="24"></span>
             <span id="pal-texto-completado">MAMÁ</span>
           </button>
           <button id="pal-btn-trazar-palabra" type="button"
-            class="btn-nino tarjeta-calma px-5 font-bold text-lg text-salvia-oscuro flex items-center justify-center gap-2 hover:border-salvia cursor-pointer">
-            <span class="icono-slot" data-icono="pen-tool" data-icon-size="24"></span>
+            class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 font-bold text-base sm:text-lg text-salvia-oscuro flex items-center justify-center gap-2 hover:border-salvia cursor-pointer">
+            <span class="icono-slot" data-icono="pen-tool" data-icon-size="20"></span>
             <span>Trazar</span>
           </button>
           <button id="pal-btn-reintentar" type="button"
-            class="btn-nino tarjeta-calma px-5 font-bold text-lg text-carbon flex items-center justify-center gap-2 hover:border-pizarra cursor-pointer">
-            <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="24"></span>
+            class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 font-bold text-base sm:text-lg text-carbon flex items-center justify-center gap-2 hover:border-pizarra cursor-pointer">
+            <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="20"></span>
             <span>Otra vez</span>
           </button>
           <button id="pal-btn-otra-palabra" type="button"
-            class="btn-nino bg-pizarra text-white rounded-[22px] px-7 font-bold text-lg flex items-center justify-center gap-2 shadow-sm hover:bg-pizarra-oscuro cursor-pointer">
+            class="btn-nino btn-nino-movil-compacto bg-pizarra text-white rounded-[20px] sm:rounded-[22px] px-5 sm:px-7 font-bold text-base sm:text-lg flex items-center justify-center gap-2 shadow-sm hover:bg-pizarra-oscuro cursor-pointer">
             <span>Siguiente</span>
-            <span class="icono-slot" data-icono="arrow-right" data-icon-size="26"></span>
+            <span class="icono-slot" data-icono="arrow-right" data-icon-size="22"></span>
           </button>
         </div>
 
@@ -1346,25 +1458,25 @@
             </div>
             <div class="flex sm:flex-col items-center gap-2 w-full sm:w-auto justify-center">
               <button id="frase-btn-hablar" type="button"
-                class="btn-nino bg-salvia text-white rounded-[20px] px-6 font-extrabold text-lg flex items-center justify-center gap-2 hover:bg-salvia-oscuro cursor-pointer flex-1 sm:flex-initial">
-                <span class="icono-slot" data-icono="volume-2" data-icon-size="24"></span>
+                class="btn-nino btn-nino-movil-compacto bg-salvia text-white rounded-[18px] sm:rounded-[20px] px-5 sm:px-6 font-extrabold text-base sm:text-lg flex items-center justify-center gap-2 hover:bg-salvia-oscuro cursor-pointer flex-1 sm:flex-initial">
+                <span class="icono-slot" data-icono="volume-2" data-icon-size="22"></span>
                 <span>Hablar</span>
               </button>
               <button id="frase-btn-limpiar" type="button"
-                class="btn-nino tarjeta-calma px-5 font-bold text-base text-carbon flex items-center justify-center gap-2 hover:border-pizarra cursor-pointer flex-1 sm:flex-initial">
-                <span class="icono-slot" data-icono="eraser" data-icon-size="22"></span>
+                class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 font-bold text-sm sm:text-base text-carbon flex items-center justify-center gap-2 hover:border-pizarra cursor-pointer flex-1 sm:flex-initial">
+                <span class="icono-slot" data-icono="eraser" data-icon-size="20"></span>
                 <span>Borrar</span>
               </button>
             </div>
           </div>
 
-          <!-- Modelos rápidos para que mamá y papá acompañen (estimulación asistida) -->
-          <div class="flex items-center justify-center gap-2 flex-wrap">
-            <span class="text-xs font-extrabold text-carbon-suave uppercase tracking-wide">Modelos:</span>
-            <button type="button" data-modelo-frase="MÁS|AGUA" class="chip-calma">MÁS + AGUA</button>
-            <button type="button" data-modelo-frase="MÁS|PAN" class="chip-calma">MÁS + PAN</button>
-            <button type="button" data-modelo-frase="MAMÁ|SÍ" class="chip-calma">MAMÁ + SÍ</button>
-            <button type="button" data-modelo-frase="YO|NO" class="chip-calma">YO + NO</button>
+          <!-- Modelos rápidos en 1 sola fila deslizable en móvil -->
+          <div class="flex items-center gap-2 overflow-x-auto sin-scrollbar py-0.5 sm:justify-center">
+            <span class="text-[11px] font-extrabold text-carbon-suave uppercase tracking-wide flex-shrink-0 pl-1">Modelos:</span>
+            <button type="button" data-modelo-frase="MÁS|AGUA" class="chip-calma flex-shrink-0" style="min-height:42px;padding:4px 12px;font-size:0.82rem;">MÁS + AGUA</button>
+            <button type="button" data-modelo-frase="MÁS|PAN" class="chip-calma flex-shrink-0" style="min-height:42px;padding:4px 12px;font-size:0.82rem;">MÁS + PAN</button>
+            <button type="button" data-modelo-frase="MAMÁ|SÍ" class="chip-calma flex-shrink-0" style="min-height:42px;padding:4px 12px;font-size:0.82rem;">MAMÁ + SÍ</button>
+            <button type="button" data-modelo-frase="YO|NO" class="chip-calma flex-shrink-0" style="min-height:42px;padding:4px 12px;font-size:0.82rem;">YO + NO</button>
           </div>
 
           <!-- Dos grupos visuales limpios -->
@@ -1384,58 +1496,61 @@
       <!-- ================================================================
            MÓDULO 3: TRAZOS Y CALMA SENSORIAL
            ================================================================ -->
-      <section id="modulo-trazos" class="hidden flex-1 flex flex-col gap-3 sm:gap-4 vista-panel" aria-label="Trazos y Calma Sensorial">
-        <!-- Controles superiores grandes y limpios -->
-        <div class="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
-          <div class="flex items-center gap-2 sm:gap-3">
-            <button id="trazo-btn-anterior" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Anterior">
-              <span class="icono-slot" data-icono="chevron-left" data-icon-size="32"></span>
+      <section id="modulo-trazos" class="hidden flex-1 flex flex-col gap-2 sm:gap-3.5 vista-panel" aria-label="Trazos y Calma Sensorial">
+        <!-- Fila 1 compacta: < [A] > [Deshacer] [Borrar] (1 sola línea incluso en móvil) -->
+        <div class="flex items-center justify-between gap-1.5 sm:gap-3 flex-nowrap">
+          <div class="flex items-center gap-1 sm:gap-2.5 flex-1 min-w-0">
+            <button id="trazo-btn-anterior" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Anterior">
+              <span class="icono-slot" data-icono="chevron-left" data-icon-size="26"></span>
             </button>
-            <button id="trazo-btn-escuchar" type="button" class="btn-nino tarjeta-calma px-4 sm:px-5 flex items-center justify-center gap-2 text-pizarra font-extrabold text-2xl sm:text-3xl hover:border-pizarra cursor-pointer" aria-label="Escuchar guía">
-              <span id="trazo-letra-actual">A</span>
-              <span class="icono-slot" data-icono="volume-2" data-icon-size="22"></span>
+            <button id="trazo-btn-escuchar" type="button" class="btn-nino to-toolbar-btn to-camino-titulo-caja tarjeta-calma flex-1 min-w-0 px-3 sm:px-5 flex items-center justify-center gap-2 text-pizarra font-extrabold text-xl sm:text-3xl hover:border-pizarra cursor-pointer" aria-label="Escuchar guía">
+              <span id="trazo-letra-actual" class="truncate">A</span>
+              <span class="icono-slot flex-shrink-0" data-icono="volume-2" data-icon-size="20"></span>
             </button>
-            <button id="trazo-btn-siguiente" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Siguiente">
-              <span class="icono-slot" data-icono="chevron-right" data-icon-size="32"></span>
+            <button id="trazo-btn-siguiente" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Siguiente">
+              <span class="icono-slot" data-icono="chevron-right" data-icon-size="26"></span>
             </button>
           </div>
 
-          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-            <!-- Selector de 2 tonos calmados -->
-            <button id="trazo-color-salvia" type="button" data-color="#6B9080"
-              class="btn-nino rounded-[22px] flex items-center justify-center cursor-pointer"
-              aria-label="Trazo verde salvia" aria-pressed="true"
-              style="background-color:#EDF4F1; border: 3px solid #6B9080;">
-              <span class="w-10 h-10 rounded-full block" style="background-color:#6B9080;"></span>
-            </button>
-            <button id="trazo-color-pizarra" type="button" data-color="#4A6FA5"
-              class="btn-nino rounded-[22px] flex items-center justify-center cursor-pointer"
-              aria-label="Trazo azul pizarra" aria-pressed="false"
-              style="background-color:#FFFFFF; border: 3px solid #E2DBD0;">
-              <span class="w-10 h-10 rounded-full block" style="background-color:#4A6FA5;"></span>
-            </button>
+          <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
             <button id="trazo-btn-deshacer" type="button"
-              class="btn-nino tarjeta-calma px-4 flex items-center justify-center gap-2 text-carbon font-bold text-base hover:border-pizarra cursor-pointer"
+              class="btn-nino to-toolbar-btn tarjeta-calma sm:px-4 flex items-center justify-center gap-2 text-carbon font-bold text-base hover:border-pizarra cursor-pointer"
               aria-label="Deshacer último trazo">
-              <span class="icono-slot" data-icono="undo-2" data-icon-size="24"></span>
+              <span class="icono-slot" data-icono="undo-2" data-icon-size="22"></span>
               <span class="hidden md:inline">Deshacer</span>
             </button>
             <button id="trazo-btn-borrar" type="button"
-              class="btn-nino tarjeta-calma px-4 sm:px-5 flex items-center justify-center gap-2 text-carbon font-bold text-base sm:text-lg hover:border-pizarra cursor-pointer"
+              class="btn-nino to-toolbar-btn tarjeta-calma sm:px-5 flex items-center justify-center gap-2 text-carbon font-bold text-base sm:text-lg hover:border-pizarra cursor-pointer"
               aria-label="Borrar trazo">
-              <span class="icono-slot" data-icono="eraser" data-icon-size="26"></span>
+              <span class="icono-slot" data-icono="eraser" data-icon-size="22"></span>
               <span class="hidden sm:inline">Borrar</span>
             </button>
           </div>
         </div>
 
-        <!-- Modo discreto en Trazos: Letras (A–Z) o Palabras -->
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2">
-            <button id="trazo-modo-letras" type="button" class="chip-calma" aria-pressed="true">Letras (A–Z)</button>
-            <button id="trazo-modo-palabras" type="button" class="chip-calma" aria-pressed="false">Palabras</button>
+        <!-- Fila 2 serena: control segmentado Letras | Palabras + colores calmados + pista -->
+        <div class="flex items-center justify-between gap-2 flex-nowrap">
+          <div class="segmentado-calma flex-shrink-0" role="group" aria-label="Modo de trazos">
+            <button id="trazo-modo-letras" type="button" class="segmentado-btn" aria-pressed="true" style="min-height:38px;padding:4px 12px;font-size:0.84rem;">Letras</button>
+            <button id="trazo-modo-palabras" type="button" class="segmentado-btn" aria-pressed="false" style="min-height:38px;padding:4px 12px;font-size:0.84rem;">Palabras</button>
           </div>
-          <span id="trazo-subtitulo-guia" class="text-sm sm:text-base font-bold text-carbon-suave px-2"></span>
+
+          <span id="trazo-subtitulo-guia" class="hidden sm:inline text-sm sm:text-base font-bold text-carbon-suave px-2 truncate"></span>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button id="trazo-color-salvia" type="button" data-color="#6B9080"
+              class="rounded-full w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center cursor-pointer transition-all"
+              aria-label="Trazo verde salvia" aria-pressed="true"
+              style="background-color:#EDF4F1; border: 3px solid #6B9080;">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full block" style="background-color:#6B9080;"></span>
+            </button>
+            <button id="trazo-color-pizarra" type="button" data-color="#4A6FA5"
+              class="rounded-full w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center cursor-pointer transition-all"
+              aria-label="Trazo azul pizarra" aria-pressed="false"
+              style="background-color:#FFFFFF; border: 3px solid #E2DBD0;">
+              <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full block" style="background-color:#4A6FA5;"></span>
+            </button>
+          </div>
         </div>
 
         <!-- Lienzo táctil doble capa: guía punteada + rastro suave -->
@@ -1451,48 +1566,49 @@
       <!-- ================================================================
            MÓDULO 4: TERAPIA OCUPACIONAL (Motricidad fina y autorregulación)
            ================================================================ -->
-      <section id="modulo-terapia" class="hidden flex-1 flex flex-col gap-3 sm:gap-4 vista-panel" aria-label="Terapia Ocupacional">
-        <!-- Sub-navegación limpia entre las 4 actividades de Terapia Ocupacional -->
-        <div id="to-subtabs-barra" class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3" role="tablist" aria-label="Actividades de terapia ocupacional">
+      <section id="modulo-terapia" class="hidden flex-1 flex flex-col gap-2 sm:gap-4 vista-panel" aria-label="Terapia Ocupacional">
+        <!-- Sub-navegación en una sola fila incluso en móvil -->
+        <div id="to-subtabs-barra" class="grid grid-cols-4 gap-1.5 sm:gap-3" role="tablist" aria-label="Actividades de terapia ocupacional">
           <button type="button" class="to-subtab" data-to-act="caminos" role="tab" aria-selected="true">
-            <span class="icono-slot" data-icono="waypoints" data-icon-size="24"></span>
-            <span class="text-sm sm:text-base leading-tight">Caminos</span>
+            <span class="icono-slot" data-icono="waypoints" data-icon-size="22"></span>
+            <span class="text-[11px] sm:text-base leading-tight">Caminos</span>
           </button>
           <button type="button" class="to-subtab" data-to-act="burbujas" role="tab" aria-selected="false">
-            <span class="icono-slot" data-icono="circle-dot" data-icon-size="24"></span>
-            <span class="text-sm sm:text-base leading-tight">Burbujas</span>
+            <span class="icono-slot" data-icono="circle-dot" data-icon-size="22"></span>
+            <span class="text-[11px] sm:text-base leading-tight">Burbujas</span>
           </button>
           <button type="button" class="to-subtab" data-to-act="clasificar" role="tab" aria-selected="false">
-            <span class="icono-slot" data-icono="shapes" data-icon-size="24"></span>
-            <span class="text-sm sm:text-base leading-tight">Clasificar</span>
+            <span class="icono-slot" data-icono="shapes" data-icon-size="22"></span>
+            <span class="text-[11px] sm:text-base leading-tight">Clasificar</span>
           </button>
           <button type="button" class="to-subtab" data-to-act="respirar" role="tab" aria-selected="false">
-            <span class="icono-slot" data-icono="wind" data-icon-size="24"></span>
-            <span class="text-sm sm:text-base leading-tight">Respirar</span>
+            <span class="icono-slot" data-icono="wind" data-icon-size="22"></span>
+            <span class="text-[11px] sm:text-base leading-tight">Respirar</span>
           </button>
         </div>
 
         <!-- 4.1 CAMINOS: Pre-escritura y coordinación ojo-mano -->
-        <div id="to-panel-caminos" class="flex-1 flex flex-col gap-3 vista-panel">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
-              <button id="to-camino-prev" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Camino anterior">
-                <span class="icono-slot" data-icono="chevron-left" data-icon-size="30"></span>
+        <div id="to-panel-caminos" class="flex-1 flex flex-col gap-2 sm:gap-3 vista-panel">
+          <div class="flex items-center justify-between gap-1.5 sm:gap-2 flex-nowrap">
+            <div class="flex items-center gap-1 sm:gap-2 flex-1 min-w-0">
+              <button id="to-camino-prev" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Camino anterior">
+                <span class="icono-slot" data-icono="chevron-left" data-icon-size="26"></span>
               </button>
-              <div class="tarjeta-calma px-5 min-h-[85px] flex items-center justify-center">
-                <span id="to-camino-titulo" class="font-extrabold text-pizarra text-lg sm:text-xl">Línea recta</span>
+              <div class="to-camino-titulo-caja tarjeta-calma px-2 sm:px-5 min-h-[85px] flex-1 min-w-0 flex flex-col items-center justify-center leading-tight">
+                <span id="to-camino-titulo" class="font-extrabold text-pizarra text-sm sm:text-xl truncate max-w-full">Línea recta</span>
+                <span id="to-camino-contador" class="text-[10px] sm:text-xs font-bold text-carbon-suave opacity-75">1 / 12</span>
               </div>
-              <button id="to-camino-next" type="button" class="btn-nino tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer" aria-label="Siguiente camino">
-                <span class="icono-slot" data-icono="chevron-right" data-icon-size="30"></span>
+              <button id="to-camino-next" type="button" class="btn-nino to-toolbar-btn tarjeta-calma flex items-center justify-center text-carbon hover:border-pizarra cursor-pointer flex-shrink-0" aria-label="Siguiente camino">
+                <span class="icono-slot" data-icono="chevron-right" data-icon-size="26"></span>
               </button>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="to-camino-undo" type="button" class="btn-nino tarjeta-calma px-4 flex items-center justify-center gap-2 font-bold text-carbon hover:border-pizarra cursor-pointer" aria-label="Deshacer último trazo">
-                <span class="icono-slot" data-icono="undo-2" data-icon-size="24"></span>
+            <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+              <button id="to-camino-undo" type="button" class="btn-nino to-toolbar-btn tarjeta-calma sm:px-4 flex items-center justify-center gap-2 font-bold text-carbon hover:border-pizarra cursor-pointer" aria-label="Deshacer último trazo">
+                <span class="icono-slot" data-icono="undo-2" data-icon-size="22"></span>
                 <span class="hidden sm:inline">Deshacer</span>
               </button>
-              <button id="to-camino-clear" type="button" class="btn-nino tarjeta-calma px-4 flex items-center justify-center gap-2 font-bold text-carbon hover:border-pizarra cursor-pointer" aria-label="Borrar camino">
-                <span class="icono-slot" data-icono="eraser" data-icon-size="24"></span>
+              <button id="to-camino-clear" type="button" class="btn-nino to-toolbar-btn tarjeta-calma sm:px-4 flex items-center justify-center gap-2 font-bold text-carbon hover:border-pizarra cursor-pointer" aria-label="Borrar camino">
+                <span class="icono-slot" data-icono="eraser" data-icon-size="22"></span>
                 <span class="hidden sm:inline">Borrar</span>
               </button>
             </div>
@@ -1503,24 +1619,24 @@
             <canvas id="to-camino-trazo" class="canvas-capa"></canvas>
           </div>
 
-          <div id="to-camino-exito" class="hidden flex items-center justify-center gap-3 flex-wrap vista-panel">
-            <button id="to-camino-repetir" type="button" class="btn-nino tarjeta-calma px-6 font-bold text-lg text-carbon flex items-center justify-center gap-2 hover:border-salvia cursor-pointer">
-              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="24"></span>
+          <div id="to-camino-exito" class="hidden abc-nav-inferior flex items-center justify-center gap-2.5 sm:gap-3 flex-nowrap vista-panel">
+            <button id="to-camino-repetir" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma flex-1 max-w-[200px] px-3 sm:px-6 font-bold text-base sm:text-lg text-carbon flex items-center justify-center gap-2 hover:border-salvia cursor-pointer whitespace-nowrap">
+              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="22"></span>
               <span>Otra vez</span>
             </button>
-            <button id="to-camino-avanzar" type="button" class="btn-nino bg-salvia text-white rounded-[22px] px-7 font-bold text-lg flex items-center justify-center gap-2 hover:bg-salvia-oscuro cursor-pointer">
-              <span id="to-camino-meta-texto">Siguiente camino</span>
-              <span class="icono-slot" data-icono="arrow-right" data-icon-size="24"></span>
+            <button id="to-camino-avanzar" type="button" class="btn-nino btn-nino-movil-compacto flex-1 max-w-[260px] bg-salvia text-white rounded-[20px] sm:rounded-[22px] px-4 sm:px-7 font-bold text-base sm:text-lg flex items-center justify-center gap-2 hover:bg-salvia-oscuro cursor-pointer whitespace-nowrap">
+              <span id="to-camino-meta-texto">Siguiente</span>
+              <span class="icono-slot" data-icono="arrow-right" data-icon-size="22"></span>
             </button>
           </div>
         </div>
 
         <!-- 4.2 BURBUJAS: Pinza digital, alcance y regulación visual -->
-        <div id="to-panel-burbujas" class="hidden flex-1 flex flex-col gap-3 vista-panel">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <p class="text-base sm:text-lg font-bold text-carbon-suave px-1">Toca suavemente las burbujas con un dedo.</p>
-            <button id="to-burbujas-renovar" type="button" class="btn-nino tarjeta-calma px-5 flex items-center justify-center gap-2 font-bold text-carbon hover:border-salvia cursor-pointer">
-              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="22"></span>
+        <div id="to-panel-burbujas" class="hidden flex-1 flex flex-col gap-2 sm:gap-3 vista-panel">
+          <div class="flex items-center justify-between gap-2 flex-nowrap">
+            <p class="text-sm sm:text-lg font-bold text-carbon-suave px-1 leading-snug">Toca suavemente las burbujas.</p>
+            <button id="to-burbujas-renovar" type="button" class="btn-nino btn-nino-movil-compacto tarjeta-calma px-4 sm:px-5 flex items-center justify-center gap-1.5 sm:gap-2 font-bold text-sm sm:text-base text-carbon hover:border-salvia cursor-pointer flex-shrink-0">
+              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="20"></span>
               <span>Nuevas</span>
             </button>
           </div>
@@ -1528,21 +1644,21 @@
         </div>
 
         <!-- 4.3 CLASIFICAR: Planificación motora y discriminación visual -->
-        <div id="to-panel-clasificar" class="hidden flex-1 flex flex-col justify-between gap-4 vista-panel">
+        <div id="to-panel-clasificar" class="hidden flex-1 flex flex-col justify-between gap-2.5 sm:gap-4 vista-panel">
           <div class="text-center">
-            <p class="text-base sm:text-lg font-bold text-carbon-suave">Toca o arrastra cada figura a su lugar.</p>
+            <p class="text-sm sm:text-lg font-bold text-carbon-suave">Toca o arrastra cada figura a su lugar.</p>
           </div>
 
-          <div id="to-clasificar-canastas" class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl w-full mx-auto"></div>
+          <div id="to-clasificar-canastas" class="grid grid-cols-3 gap-2 sm:gap-5 max-w-2xl w-full mx-auto"></div>
 
-          <div id="to-clasificar-exito" class="hidden flex items-center justify-center gap-3 vista-panel">
-            <button id="to-clasificar-repetir" type="button" class="btn-nino bg-salvia text-white rounded-[22px] px-8 font-bold text-lg flex items-center justify-center gap-2.5 hover:bg-salvia-oscuro cursor-pointer">
-              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="24"></span>
+          <div id="to-clasificar-exito" class="hidden abc-nav-inferior flex items-center justify-center gap-3 vista-panel">
+            <button id="to-clasificar-repetir" type="button" class="btn-nino btn-nino-movil-compacto bg-salvia text-white rounded-[22px] px-7 sm:px-8 font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 hover:bg-salvia-oscuro cursor-pointer">
+              <span class="icono-slot" data-icono="rotate-ccw" data-icon-size="22"></span>
               <span>Jugar otra vez</span>
             </button>
           </div>
 
-          <div id="to-clasificar-figuras" class="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl w-full mx-auto py-2"></div>
+          <div id="to-clasificar-figuras" class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl w-full mx-auto py-1 sm:py-2"></div>
         </div>
 
         <!-- 4.4 RESPIRAR: Pausa sensorial y autorregulación -->
@@ -1570,14 +1686,14 @@
   <div id="vista-adulto" class="hidden min-h-[100dvh] bg-crema safe-pad">
     <div class="max-w-5xl mx-auto flex flex-col gap-5 pb-10">
 
-      <!-- Encabezado del panel adulto -->
+      <!-- Encabezado del panel adulto con ícono de Osito Matt -->
       <header class="tarjeta-calma p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-pizarra-suave text-pizarra flex items-center justify-center flex-shrink-0">
-            <span class="icono-slot" data-icono="settings" data-icon-size="26"></span>
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-salvia-suave border-2 border-salvia/40 flex items-center justify-center flex-shrink-0 overflow-hidden shadow-sm">
+            <img src="./icon.svg" alt="Osito Matt" class="w-10 h-10 rounded-xl" onerror="this.style.display='none'" />
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-carbon leading-tight">Panel para Adultos</h1>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-carbon leading-tight">Osito Matt · Panel Adulto</h1>
             <p class="text-sm text-carbon-suave">Personaliza letras, fotos reales, voces y nivel de calma.</p>
           </div>
         </div>
@@ -4704,10 +4820,10 @@
           const esPal = trazoModo === 'words';
           return `
             <button type="button" data-trazo-item="${escaparHtml(item)}"
-              class="btn-nino flex-shrink-0 rounded-[20px] font-extrabold ${esPal ? 'text-xl px-5' : 'text-3xl'} flex items-center justify-center cursor-pointer border-2"
+              class="btn-nino btn-nino-movil-compacto flex-shrink-0 rounded-[18px] sm:rounded-[20px] font-extrabold ${esPal ? 'text-base sm:text-xl px-4 sm:px-5' : 'text-2xl sm:text-3xl'} flex items-center justify-center cursor-pointer border-2"
               style="${sel
-                ? 'background-color:#4A6FA5; color:#FFFFFF; border-color:#4A6FA5; box-shadow:0 6px 16px rgba(74,111,165,0.22);'
-                : 'background-color:#FFFFFF; color:#2D3748; border-color:#E2DBD0;'}">
+                ? 'background-color:#4A6FA5; color:#FFFFFF; border-color:#4A6FA5; box-shadow:0 3px 0 #35527D, 0 6px 14px rgba(74,111,165,0.2);'
+                : 'background-color:#FFFFFF; color:#2D3748; border-color:#E2DBD0; box-shadow:0 2px 0 rgba(220,212,199,0.75);'}">
               ${escaparHtml(formatearCaso(item, estado.caseMode))}
             </button>
           `;
@@ -5156,6 +5272,71 @@
         return pts;
       }
 
+      function generarPuentes() {
+        const pts = [];
+        const arcos = 3;
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60;
+          const local = (t * arcos) % 1;
+          const y = 0.72 - Math.sin(local * Math.PI) * 0.42;
+          pts.push({ x: 0.10 + t * 0.80, y });
+        }
+        return pts;
+      }
+
+      function generarSonrisas() {
+        const pts = [];
+        const arcos = 3;
+        for (let i = 0; i <= 60; i++) {
+          const t = i / 60;
+          const local = (t * arcos) % 1;
+          const y = 0.28 + Math.sin(local * Math.PI) * 0.42;
+          pts.push({ x: 0.10 + t * 0.80, y });
+        }
+        return pts;
+      }
+
+      function generarCaracol() {
+        const pts = [];
+        const pasos = 72;
+        const vueltas = 1.85;
+        for (let i = 0; i <= pasos; i++) {
+          const t = i / pasos;
+          const ang = -Math.PI / 2 + t * Math.PI * 2 * vueltas;
+          const rx = 0.34 * (1 - t * 0.76);
+          const ry = 0.36 * (1 - t * 0.76);
+          pts.push({ x: 0.5 + Math.cos(ang) * rx, y: 0.5 + Math.sin(ang) * ry });
+        }
+        return pts;
+      }
+
+      function generarOcho() {
+        // Infinito / "ocho perezoso": ejercicio clásico de TO para cruzar la línea media
+        const pts = [];
+        const pasos = 72;
+        for (let i = 0; i <= pasos; i++) {
+          const t = (i / pasos) * Math.PI * 2;
+          pts.push({
+            x: 0.5 + Math.sin(t) * 0.34,
+            y: 0.5 + Math.sin(t * 2) * 0.24
+          });
+        }
+        return pts;
+      }
+
+      function generarEstrella() {
+        const vertices = [];
+        for (let i = 0; i <= 10; i++) {
+          const ang = -Math.PI / 2 + (i / 10) * Math.PI * 2;
+          const r = i % 2 === 0 ? 1.0 : 0.44;
+          vertices.push({
+            x: 0.5 + Math.cos(ang) * 0.28 * r,
+            y: 0.52 + Math.sin(ang) * 0.36 * r
+          });
+        }
+        return muestrearPuntos(vertices, 70);
+      }
+
       const CAMINOS_TO = [
         {
           id: 'recta',
@@ -5172,6 +5353,30 @@
           color: '#6B9080',
           minCobertura: 0.45,
           puntos: muestrearPuntos([{ x: 0.5, y: 0.16 }, { x: 0.5, y: 0.84 }], 40)
+        },
+        {
+          id: 'diagonal',
+          titulo: 'Subir y bajar',
+          meta: 'LUNA',
+          color: '#4A6FA5',
+          minCobertura: 0.45,
+          puntos: muestrearPuntos([{ x: 0.12, y: 0.74 }, { x: 0.50, y: 0.22 }, { x: 0.88, y: 0.74 }], 44)
+        },
+        {
+          id: 'escalera',
+          titulo: 'Escalera suave',
+          meta: 'TAZA',
+          color: '#6B9080',
+          minCobertura: 0.48,
+          anchoFactor: 0.76,
+          puntos: muestrearPuntos([
+            { x: 0.12, y: 0.76 },
+            { x: 0.32, y: 0.76 },
+            { x: 0.32, y: 0.52 },
+            { x: 0.56, y: 0.52 },
+            { x: 0.56, y: 0.26 },
+            { x: 0.88, y: 0.26 }
+          ], 56)
         },
         {
           id: 'ola',
@@ -5196,12 +5401,60 @@
           ], 48)
         },
         {
+          id: 'puentes',
+          titulo: 'Puentes',
+          meta: 'PAN',
+          color: '#4A6FA5',
+          minCobertura: 0.48,
+          anchoFactor: 0.74,
+          puntos: generarPuentes()
+        },
+        {
+          id: 'sonrisas',
+          titulo: 'Sonrisas',
+          meta: 'UVA',
+          color: '#6B9080',
+          minCobertura: 0.48,
+          anchoFactor: 0.74,
+          puntos: generarSonrisas()
+        },
+        {
           id: 'circulo',
           titulo: 'Círculo calmo',
           meta: 'FLOR',
           color: '#4A6FA5',
+          cerrado: true,
           minCobertura: 0.60,
           puntos: generarCirculo()
+        },
+        {
+          id: 'caracol',
+          titulo: 'Caracol',
+          meta: 'OSO',
+          color: '#6B9080',
+          minCobertura: 0.56,
+          anchoFactor: 0.62,
+          puntos: generarCaracol()
+        },
+        {
+          id: 'ocho',
+          titulo: 'Ocho calmo',
+          meta: 'BOLA',
+          color: '#4A6FA5',
+          cerrado: true,
+          minCobertura: 0.60,
+          anchoFactor: 0.72,
+          puntos: generarOcho()
+        },
+        {
+          id: 'estrella',
+          titulo: 'Estrella guía',
+          meta: 'ESTRELLA',
+          color: '#6B9080',
+          cerrado: true,
+          minCobertura: 0.58,
+          anchoFactor: 0.66,
+          puntos: generarEstrella()
         }
       ];
 
@@ -5258,12 +5511,15 @@
         cTrazo.height = Math.round(h * dpr);
 
         const cam = CAMINOS_TO[toCaminoIdx];
-        document.getElementById('to-camino-titulo').textContent = cam.titulo;
+        document.getElementById('to-camino-titulo').textContent = `${cam.titulo}`;
+        const contEl = document.getElementById('to-camino-contador');
+        if (contEl) contEl.textContent = `${toCaminoIdx + 1} / ${CAMINOS_TO.length}`;
         const g = cGuia.getContext('2d');
         g.setTransform(dpr, 0, 0, dpr, 0, 0);
         g.clearRect(0, 0, w, h);
 
         const pts = cam.puntos;
+        const escalaAncho = cam.anchoFactor || 1;
         // Corredor ancho y suave (alta tolerancia motora)
         g.save();
         g.lineCap = 'round';
@@ -5272,38 +5528,58 @@
         g.moveTo(pts[0].x * w, pts[0].y * h);
         for (let i = 1; i < pts.length; i++) g.lineTo(pts[i].x * w, pts[i].y * h);
         g.strokeStyle = 'rgba(226, 219, 208, 0.58)';
-        g.lineWidth = Math.max(46, Math.min(72, Math.min(w, h) * 0.16));
+        g.lineWidth = Math.max(28, Math.min(72, Math.min(w, h) * 0.16) * escalaAncho);
         g.stroke();
 
         // Línea guía punteada central
         g.setLineDash([10, 12]);
         g.strokeStyle = '#7E95B3';
-        g.lineWidth = 4;
+        g.lineWidth = 3.5;
         g.stroke();
         g.restore();
 
-        // Punto de inicio (salvia suave)
+        // Punto de inicio (salvia suave) con discreta flecha de dirección
         const ini = pts[0];
+        const sig = pts[Math.min(3, pts.length - 1)];
         const fin = pts[pts.length - 1];
-        const esCirculo = cam.id === 'circulo';
+        const esCerrado = Boolean(cam.cerrado);
+        const minDim = Math.min(w, h);
+        const rIni = Math.max(16, Math.min(esCerrado ? 25 : 22, minDim * 0.08));
+        const rFin = Math.max(19, Math.min(27, minDim * 0.095));
 
         g.save();
+        // Pequeña flecha guía junto al punto inicial
+        const dx = (sig.x - ini.x) * w;
+        const dy = (sig.y - ini.y) * h;
+        const mag = Math.hypot(dx, dy);
+        if (mag > 1) {
+          const ux = dx / mag;
+          const uy = dy / mag;
+          g.strokeStyle = '#567668';
+          g.lineWidth = 3;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(ini.x * w + ux * (rIni * 0.5), ini.y * h + uy * (rIni * 0.5));
+          g.lineTo(ini.x * w + ux * (rIni + 13), ini.y * h + uy * (rIni + 13));
+          g.stroke();
+        }
+
         g.beginPath();
-        g.arc(ini.x * w, ini.y * h, esCirculo ? 26 : 22, 0, Math.PI * 2);
-        g.fillStyle = '#EDF4F1';
+        g.arc(ini.x * w, ini.y * h, rIni, 0, Math.PI * 2);
+        g.fillStyle = toCaminoCompletado && esCerrado ? '#6B9080' : '#EDF4F1';
         g.fill();
         g.lineWidth = 4;
-        g.strokeStyle = '#6B9080';
+        g.strokeStyle = toCaminoCompletado && esCerrado ? '#567668' : '#6B9080';
         g.stroke();
         g.beginPath();
-        g.arc(ini.x * w, ini.y * h, 8, 0, Math.PI * 2);
-        g.fillStyle = '#6B9080';
+        g.arc(ini.x * w, ini.y * h, 7, 0, Math.PI * 2);
+        g.fillStyle = toCaminoCompletado && esCerrado ? '#FFFFFF' : '#6B9080';
         g.fill();
 
         // Meta clara (estrella / destino sereno)
-        if (!esCirculo) {
+        if (!esCerrado) {
           g.beginPath();
-          g.arc(fin.x * w, fin.y * h, 28, 0, Math.PI * 2);
+          g.arc(fin.x * w, fin.y * h, rFin, 0, Math.PI * 2);
           g.fillStyle = toCaminoCompletado ? '#6B9080' : '#EAD9B7';
           g.fill();
           g.lineWidth = 4;
@@ -5311,7 +5587,7 @@
           g.stroke();
           // Pequeña estrella interior
           g.fillStyle = toCaminoCompletado ? '#FFFFFF' : '#7A6352';
-          g.font = '800 26px "Nunito", system-ui, sans-serif';
+          g.font = `800 ${Math.round(rFin * 0.92)}px "Nunito", system-ui, sans-serif`;
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText('★', fin.x * w, fin.y * h + 1);
@@ -5350,7 +5626,7 @@
           dibujarCaminoTO();
           tocarAcordeSereno();
           document.getElementById('to-camino-exito').classList.remove('hidden');
-          document.getElementById('to-camino-meta-texto').textContent = 'Siguiente camino';
+          document.getElementById('to-camino-meta-texto').textContent = window.innerWidth < 640 ? 'Siguiente' : 'Siguiente camino';
           setTimeout(() => hablarTexto(`¡Llegaste! ${cam.meta.toLocaleLowerCase('es')}`), 260);
         }
       }
@@ -7305,6 +7581,27 @@
         inicializarEventosCamino();
         renderizarCuadriculaAbecedario();
         renderizarPrimeroDespues();
+        // Atajos de teclado discretos para PC / tablet con teclado físico
+        document.addEventListener('keydown', ev => {
+          if (modoAdultoAbierto) return;
+          const tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+          const modal = document.getElementById('modal-tablero-palabras');
+          if (ev.key === 'Escape') {
+            if (modal && !modal.classList.contains('hidden')) cerrarTableroPalabras();
+            else if (moduloActivo === 'abecedario' && letraDetalleActual) cerrarDetalleLetra();
+            return;
+          }
+          if (moduloActivo === 'abecedario' && letraDetalleActual) {
+            if (ev.key === 'ArrowLeft') cambiarDetalleLetra(-1);
+            else if (ev.key === 'ArrowRight') cambiarDetalleLetra(1);
+          } else if (moduloActivo === 'palabras' && palabraModo === 'armar' && modal && modal.classList.contains('hidden')) {
+            if (ev.key === 'ArrowLeft') { detenerAudioActual(); cancelarSecuenciaSilabas(); indicePalabraActual--; prepararPalabraActual(); }
+            else if (ev.key === 'ArrowRight') { detenerAudioActual(); cancelarSecuenciaSilabas(); indicePalabraActual++; prepararPalabraActual(); }
+          }
+        });
+
+        // Recarga segura de fuentes y Lucide
         renderizarIconos(document);
         configurarPWA();
 
